@@ -1,7 +1,7 @@
 //! Kernel minimo para la Galaxy Tab 2 7.0 (GT-P3110, OMAP4430).
-//! Pizarra tactil sobre la pantalla que dejo encendida el bootloader.
-//! En la eMMC solo escribe su zona al final de RECOVERY (flash.rs). Reinicia con Encendido, con SALIR o tras 2 minutos sin
-//! uso; si no se ve nada, el tiempo hasta el reinicio es el diagnostico:
+//! Panel de Home Assistant sobre la pantalla que dejo encendida el bootloader.
+//! En la eMMC solo escribe su zona al final de `boot` (flash.rs).
+//! Si no se ve nada, el tiempo hasta el reinicio es el diagnostico:
 //!   20 s  el bloque de video esta encendido, pero sin panel activo
 //!   30 s  el bloque de video esta apagado
 //!   40 s  excepcion del procesador o panico

@@ -47,7 +47,7 @@ Se conecta **directo a Home Assistant por WiFi**: no usa servidores intermedios.
 | Reloj (TWL6032) | ✅ |
 | Memoria interna (eMMC) | ✅ solo su propia zona de guardado |
 | Ahorro de energía (WFI) | ✅ 70–99 % del tiempo en reposo |
-| Sonido, cámaras de la tablet, Bluetooth, USB, GPS, brújula | ❌ |
+| Sonido, cámaras de la tablet, Bluetooth, USB, GPS, brújula | ❌ (ver [DRIVERS.md](docs/DRIVERS.md)) |
 
 ## Cómo está organizado
 

@@ -1,5 +1,5 @@
-//! Red, clave y direccion de HA. Por ahora viven solo en memoria: sobreviven a
-//! un reinicio, pero no a un apagado. Nunca se escriben en el registro.
+//! Red, clave y direccion de HA. La copia de trabajo vive en memoria y store.rs
+//! la guarda en la eMMC. Nunca se escriben en el registro.
 const BASE: usize = 0xBF62_0000;
 const N: usize = core::mem::size_of::<Conf>();
 
