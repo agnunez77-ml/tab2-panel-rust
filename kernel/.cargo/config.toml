@@ -1,0 +1,17 @@
+# Se usa el target de Linux solo por su `core` ya instalado: no se enlaza
+# ni libc ni arranque de Linux, y lld entrega directamente un binario plano.
+[build]
+target = "armv7-unknown-linux-musleabihf"
+
+[target.armv7-unknown-linux-musleabihf]
+linker = "rust-lld"
+rustflags = [
+  "--cfg", "getrandom_backend=\"custom\"",
+  "-C", "target-cpu=cortex-a9",
+  # Sin MMU, un acceso desalineado es una excepcion: nada de NEON.
+  "-C", "target-feature=+strict-align,-neon",
+  "-C", "relocation-model=static",
+  "-C", "link-self-contained=no",
+  "-C", "link-arg=-Tlinker.ld",
+  "-C", "link-arg=--oformat=binary",
+]

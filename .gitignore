@@ -1,0 +1,11 @@
+# Compilados
+target/
+*.img
+*.ppm
+# Tus datos: servidor de Home Assistant, IP y entidades
+kernel/src/casa.rs
+# Firmware de Broadcom/Samsung: no se redistribuye, se copia de tu tablet
+kernel/firmware/fw_sta.bin
+kernel/firmware/nvram.txt
+# Vistas previas con datos propios (las del README estan en docs/)
+kernel/vista/

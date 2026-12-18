@@ -1,0 +1,21 @@
+[package]
+name = "tab2-kernel"
+version = "0.1.0"
+edition = "2021"
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+
+[dependencies]
+aes-kw = { version = "0.3.1", default-features = false }
+getrandom = { version = "0.4.4", default-features = false }
+hmac = { version = "0.13.0", default-features = false }
+linked_list_allocator = { version = "0.10.6", default-features = false }
+pbkdf2 = { version = "0.13.0", default-features = false, features = ["hmac"] }
+rustls = { version = "=0.23.49", default-features = false }
+rustls-rustcrypto = { version = "=0.1.0-pre.0", default-features = false, features = ["alloc"] }
+sha1 = { version = "0.11.0", default-features = false }
+smoltcp = { version = "0.14.0", default-features = false, features = ["medium-ethernet", "proto-ipv4", "socket-dhcpv4", "socket-tcp", "socket-dns"] }
+zune-jpeg = { version = "0.5.17", default-features = false }
