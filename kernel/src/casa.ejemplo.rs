@@ -18,7 +18,7 @@ pub const ZONE: i64 = -3 * 3600;
 
 /// Botones: nombre, entidad, tipo, color e icono. Por ahora la grilla esta
 /// pensada para 11 (ver `look::place`).
-/// Toggle: un toque. Confirm: pide un segundo toque. Status: solo muestra.
+/// Toggle: un toque. Confirm: pide un segundo toque para encender (apagar es directo). Status: solo muestra.
 pub static TILES: [Tile; 11] = [
     t("Jardín", "switch.luz_jardin", Toggle, AMBER, &a::FLOOD),
     t("Living", "light.living", Toggle, AMBER, &a::BULB),

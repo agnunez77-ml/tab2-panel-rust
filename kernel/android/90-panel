@@ -1,0 +1,4 @@
+#!/system/bin/sh
+# tab2-panel-rust: que el proximo encendido arranque el panel (boot) y no Android (recovery).
+busybox devmem 0x4A326FF8 32 1
+busybox devmem 0x4A326FF4 32 0x4D524F4E

@@ -200,7 +200,11 @@ pub fn run(s: &mut Screen, pad: &mut Pad, net: &mut Net, ha: &mut Ha, ssid: &[u8
 
         let mut order: Option<(usize, bool)> = None;
         let mut close_sheet = false;
-        if leave.is_some_and(|t| ticks().wrapping_sub(t) > 4 * SEC) { leave = None; look::exit_button(s, false); }
+        if leave.is_some_and(|t| ticks().wrapping_sub(t) > 4 * SEC) {
+            leave = None;
+            look::exit_button(s, false);
+            if sheet.is_none() { look::camera(s, shot.as_ref().map(|i| (i.w, i.h, &i.px[..])), cam_note); }
+        }
         let was_dark = lit == Light::Dark;
         let input = pad.poll(s);
         if input.is_some() { awake = ticks(); }
@@ -239,6 +243,7 @@ pub fn run(s: &mut Screen, pad: &mut Pad, net: &mut Net, ha: &mut Ha, ssid: &[u8
                 if crate::PRUEBA || leave.is_some() { crate::TO_ANDROID.store(true, core::sync::atomic::Ordering::Relaxed); break false; }
                 leave = Some(ticks());
                 look::exit_button(s, true);
+                look::leave_hint(s);
             }
             Some(Input::Tap(x, y)) if live => {
                 if let Some(i) = look::hit(s.turn.tall(), x, y).filter(|i| matches!(cells[*i].val, Val::On | Val::Off)) {
@@ -247,7 +252,7 @@ pub fn run(s: &mut Screen, pad: &mut Pad, net: &mut Net, ha: &mut Ha, ssid: &[u8
                         // La bomba no se maneja desde aca: solo avisa.
                         (cells[i].note, cells[i].noted) = (Note::Auto, ticks());
                         draw_tile(s, i, &cells[i]);
-                    } else if TILES[i].kind == Toggle || cells[i].note == Note::Ask { order = Some((i, !now)); }
+                    } else if TILES[i].kind == Toggle || now || cells[i].note == Note::Ask { order = Some((i, !now)); }
                     else {
                         for j in 0..N { if cells[j].note == Note::Ask { cells[j].note = Note::None; draw_tile(s, j, &cells[j]); } }
                         (cells[i].note, cells[i].noted) = (Note::Ask, ticks());
@@ -357,7 +362,7 @@ pub fn run(s: &mut Screen, pad: &mut Pad, net: &mut Net, ha: &mut Ha, ssid: &[u8
         }
         // Camara: solo con la pantalla encendida; mientras llega una imagen no se descansa.
         if let Some(c) = cam.as_mut() {
-            if lit != Light::Full || !cam_ok || sheet.is_some() { c.stop(); pad.nap = if lit == Light::Full { 3 } else { 15 }; }
+            if lit != Light::Full || !cam_ok || sheet.is_some() || leave.is_some() { c.stop(); pad.nap = if lit == Light::Full { 3 } else { 15 }; }
             else {
                 let w = if look::full() { s.w } else { look::camera_at(s.turn.tall()).2 };
                 if let Some(img) = c.step(net, ha, w) {

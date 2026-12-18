@@ -312,7 +312,7 @@ fn selftest(s: &mut Screen) {
 #[no_mangle]
 extern "C" fn kmain() -> ! {
     log::init();
-    log::line(b"kernel v27 iniciado");
+    log::line(b"kernel v30 iniciado");
     // Pide que el proximo arranque sea normal (Android). Direccion y valores
     // del codigo de Samsung: indicador y orden "RESE".
     log::hex(b"marca_arranque_previa", rd(BOOT_FLAG));

@@ -19,8 +19,8 @@ No Linux, no Android at runtime. Docs are in Spanish; issues in English are welc
 
 ## Qué hace
 
-- Botones para encender y apagar entidades de Home Assistant, con confirmación para las
-  que mueven agua o cambian automatismos, y botones solo informativos (por ejemplo, una
+- Botones para encender y apagar entidades de Home Assistant, con confirmación al encender
+  las que mueven agua o cambian automatismos (apagar es directo), y botones solo informativos (por ejemplo, una
   bomba que maneja una automatización).
 - Estados en vivo por la API WebSocket de Home Assistant (`subscribe_entities`).
 - Cámara en vivo (`camera_proxy`, JPEG), con pantalla completa al tocarla.
@@ -83,6 +83,10 @@ su `core`; se enlaza con `rust-lld` como binario plano).
   del panel (dos toques) o con **Encendido + Subir volumen**.
 - El panel guarda sus datos en los últimos 16 KB de `boot`, y solo después de comprobar
   que esa partición contiene su propio código.
+- La marca que elige el arranque sobrevive al apagado. Para que, después de usar Android,
+  el próximo encendido vuelva al panel, Android ejecuta al arrancar
+  `kernel/android/90-panel` (copialo a `/data/local/userinit.d/`, con permiso 755).
+  Necesita CyanogenMod/LineageOS con `userinit.d` y `busybox devmem`.
 
 ## Riesgos
 

@@ -17,7 +17,7 @@ pub const AQUA: u32 = 0x8fcbff;
 pub const PEACH: u32 = 0xffb68c;
 pub const MINT: u32 = 0x9de2b8;
 
-/// Los que mueven agua o cambian un automatismo piden un segundo toque.
+/// Los que mueven agua o cambian un automatismo piden un segundo toque para encender.
 /// La bomba solo se muestra: la enciende HA cuando se abre una valvula.
 pub use crate::casa::TILES;
 pub const N: usize = TILES.len();
@@ -150,6 +150,15 @@ pub fn exit_button(s: &mut Screen, armed: bool) {
     let (ex, ey, ew, eh) = exit_at(s.turn.tall());
     s.card(ex, ey, ew, eh, 24, if armed { ALERT } else { CARD });
     s.icon(ex + 9, ey + 9, &a::LEAVE, if armed { DARK } else { SOFT });
+}
+/// Aviso sobre la camara mientras la salida espera el segundo toque.
+pub fn leave_hint(s: &mut Screen) {
+    if full() { return; }
+    let (x, y, w, h) = camera_at(s.turn.tall());
+    let t = "Tocá salir otra vez para ir a Lineage";
+    let tw = a::B18.width(t) + 48;
+    s.card(x + (w - tw) / 2, y + h - 64, tw, 44, 22, ALERT);
+    s.put(x + (w - tw) / 2 + 24, y + h - 35, &a::B18, t, DARK);
 }
 pub fn exit(tall: bool, x: i32, y: i32) -> bool { let r = exit_at(tall); inside((r.0 - 14, r.1 - 14, r.2 + 28, r.3 + 28), x, y) }
 

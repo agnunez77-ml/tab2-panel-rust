@@ -65,6 +65,7 @@ fn main() {
         camera(&mut s, if name.ends_with('2') { None } else { Some((320, 180, &cam[..])) }, if name.ends_with('2') { "Conectando" } else { "" });
         if name == "ancho" { sheet(&mut s, true, 62); }
         if name == "alto2" { sheet(&mut s, false, 30); }
+        if name == "alto" { exit_button(&mut s, true); leave_hint(&mut s); }
         s.flush();
         let (w, h) = (s.w, s.h);
         // Lee la pantalla fisica y deshace el giro: prueba tambien `view`.
